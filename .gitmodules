@@ -1,4 +1,4 @@
 [submodule "libhotstuff"]
 	path = libhotstuff
-	url = https://github.com/Hassi1/libhotstuff.git
+	url = git@github.com:Hassi1/libhotstuff.git
 	branch = syncol
