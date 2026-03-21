@@ -10,10 +10,17 @@ base_dir="${POMPE_HOME}/experiments/pompe/"
 if [ "$#" -le 1 ]
 then
 
-    echo "Usage: single_client.sh {client ID} {local or distributed}"
+    echo "Usage: single_client.sh {client ID} {local or distributed} [tps]"
 
 else
 
-${POMPE_HOME}/libhotstuff/examples/pompe-client $base_dir/conf-$2/hotstuff.gen.conf $base_dir/log/client$1.order.log $base_dir/log/client$1.exec.log --cid $1 --iter -1 --max-async 4
+extra_args=()
+if [ -n "$3" ]; then
+    extra_args+=(--tps "$3")
+else
+    extra_args+=(--max-async 4)
+fi
+
+${POMPE_HOME}/libhotstuff/examples/pompe-client "$base_dir/conf-$2/hotstuff.gen.conf" "$base_dir/log/client$1.order.log" "$base_dir/log/client$1.exec.log" --cid "$1" --iter -1 "${extra_args[@]}"
 
 fi
